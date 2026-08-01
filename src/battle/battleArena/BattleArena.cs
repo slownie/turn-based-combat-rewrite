@@ -320,18 +320,29 @@ public partial class BattleArena : Control
 	{
 		ActionEffectResource actionEffect = _selectedAction.GetActionAtIndex(_actionIndex);
 
-		// 1. Does the effect occur?
 		if (actionEffect.GetSuccessChance() > GD.Randi() % 99 || _currentActor.SkillSuccessGuarantee)
 		{
 			// 2. Who do we target?
 			if (_selectedAction.GetTargetType() == BattleConsts.TargetType.Random)
 			{
 				int targetIndex = GD.RandRange(0, _selectedTargets.Count - 1);
-				actionEffect.ExecuteEffect(_currentActor, _selectedTargets[targetIndex], _actorController);
+
+				// What is the outcome?
+				if (actionEffect.RunActionOutcome(_currentActor, _selectedTargets[targetIndex]) == ActionEffectResource.ActionOutcome.Hit)
+				{
+					actionEffect.ExecuteEffect(_currentActor, _selectedTargets[targetIndex], _actorController);	
+				} else {
+					_actorController.ActionMissed(_selectedTargets[targetIndex]);							
+				}
 			} else {
 				foreach (BattleActor target in _selectedTargets)
 				{
-					actionEffect.ExecuteEffect(_currentActor, target, _actorController);
+					if (actionEffect.RunActionOutcome(_currentActor, target) == ActionEffectResource.ActionOutcome.Hit)
+					{
+						actionEffect.ExecuteEffect(_currentActor, target, _actorController);	
+					} else {
+						_actorController.ActionMissed(target);							
+					}
 				}
 			}
 			_actionPauseTimer.Start();
@@ -355,11 +366,23 @@ public partial class BattleArena : Control
 					if (_selectedAction.GetTargetType() == BattleConsts.TargetType.Random)
 					{
 						int targetIndex = GD.RandRange(0, _selectedTargets.Count - 1);
-						actionEffect.ExecuteEffect(_currentActor, _selectedTargets[targetIndex], _actorController);
+
+						// What is the outcome?
+						if (actionEffect.RunActionOutcome(_currentActor, _selectedTargets[targetIndex]) == ActionEffectResource.ActionOutcome.Hit)
+						{
+							actionEffect.ExecuteEffect(_currentActor, _selectedTargets[targetIndex], _actorController);	
+						} else {
+							_actorController.ActionMissed(_selectedTargets[targetIndex]);							
+						}
 					} else {
 						foreach (BattleActor target in _selectedTargets)
 						{
-							actionEffect.ExecuteEffect(_currentActor, target, _actorController);
+							if (actionEffect.RunActionOutcome(_currentActor, target) == ActionEffectResource.ActionOutcome.Hit)
+							{
+								actionEffect.ExecuteEffect(_currentActor, target, _actorController);	
+							} else {
+								_actorController.ActionMissed(target);							
+							}
 						}
 					}
 				}

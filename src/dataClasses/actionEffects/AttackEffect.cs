@@ -31,8 +31,7 @@ public partial class AttackEffect : ActionEffectResource
 
     public override void ExecuteEffect(BattleActor user, BattleActor target, ActorController actorController)
     {
-        if (baseAccuracy + Mathf.RoundToInt(user.GetLuck() * user.GetAccuraccyModifier()) > GD.Randi() % 99)
-        {
+        
             int calculatedDamage = 0;
             bool didCrit = false;
             
@@ -116,10 +115,17 @@ public partial class AttackEffect : ActionEffectResource
             //GD.Print("AttackEffect - "+calculatedDamage);
 
             actorController.TakeDamage(target, -calculatedDamage, didCrit);
-        } else {
-            // Miss
-            actorController.ActionMissed(target);
-        }
     }
 
+    public override ActionOutcome RunActionOutcome(BattleActor user, BattleActor target)
+    {
+        if (baseAccuracy + Mathf.RoundToInt(user.GetLuck() * user.GetAccuraccyModifier()) > GD.Randi() % 99)
+        {
+            GD.Print("Hit");
+            return ActionOutcome.Hit;
+        } else {
+            GD.Print("Miss");
+            return ActionOutcome.Miss;        
+        }
+    }
 }
