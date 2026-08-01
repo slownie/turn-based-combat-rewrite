@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://vd4cr7oobe3f"]
+
+[ext_resource type="Script" uid="uid://dr3op358wr4wf" path="res://src/dataClasses/battleAnimations/BattleAnimation.cs" id="1_4yibh"]
+
+[sub_resource type="Animation" id="Animation_0dorc"]
+resource_name = "play"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eq47u"]
+_data = {
+&"play": SubResource("Animation_0dorc")
+}
+
+[node name="BattleAnimation" type="Node2D" unique_id=1061841516]
+script = ExtResource("1_4yibh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1596371785]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=690027055]
+libraries/ = SubResource("AnimationLibrary_eq47u")
