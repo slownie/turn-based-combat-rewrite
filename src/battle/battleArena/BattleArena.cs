@@ -31,6 +31,8 @@ public partial class BattleArena : Control
 	bool _canReversal = false;
 	bool _canDodge = false;
 
+	const double _reversalCostPercentage = 0.5;
+
 	Godot.Collections.Array<InventoryItem> _battleInventory = [];
 
 	ActorController _actorController;
@@ -298,10 +300,11 @@ public partial class BattleArena : Control
 
 	private async void ExecuteActionEffects()
 	{
+		bool endEarly = false;
 		foreach(ActionEffectResource actionEffect in _selectedAction.GetActions())
 		{
 			// Do not run if currentActor is not alive
-			if (0 < _currentActor.GetCurHP())
+			if (0 < _currentActor.GetCurHP() && !endEarly)
 			{
 				// 1. Does the effect occur?
 				if (actionEffect.GetSuccessChance() > GD.Randi() % 99 || _currentActor.SkillSuccessGuarantee)
@@ -321,14 +324,15 @@ public partial class BattleArena : Control
 							}
 
 							// Cancel
-							if (_currentDefensiveMode == DefensiveMode.Knockback)
+							if (_currentDefensiveMode == DefensiveMode.Knockback && (int)(target.GetMaxMP() * _reversalCostPercentage) <= target.GetCurMP())
 							{
-								
+								int mpCost = (int)(target.GetMaxMP() * _reversalCostPercentage);
+								_actorController.AddActorCurMP(target, -mpCost);
+
+								GD.Print("Cancelled!");
+								endEarly = true;
 								break;
 							}
-
-
-
 
 							actionEffect.ExecuteEffect(_currentActor, target, _actorController);
 							target.ResetDefensiveActions();
