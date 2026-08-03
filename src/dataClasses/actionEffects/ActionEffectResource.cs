@@ -9,7 +9,6 @@ public abstract partial class ActionEffectResource : Resource
     [Export] int successChance = 100;
     [Export] protected bool setForUser = false;
 
-
     /*
         Runs when running the action in the overworld.
         Primarily used for healing, rejuvenating, and reviving.

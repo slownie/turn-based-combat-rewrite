@@ -27,6 +27,9 @@ public partial class BattleArena : Control
 
 	Godot.Collections.Array<BattleActor> _selectedTargets = [];
 	UseableActionResource _selectedAction;
+	bool _canGuard = false;
+	bool _canReversal = false;
+	bool _canDodge = false;
 
 	Godot.Collections.Array<InventoryItem> _battleInventory = [];
 
@@ -366,13 +369,13 @@ public partial class BattleArena : Control
 		_selectedAction = selectedAction;
 		_selectedTargets = selectedTargets;
 
-		/*
+		
 		if (!_currentActor.GetIsPlayer())
 		{
 			_defenseTimer.Start();
 			await ToSignal(_defenseTimer, Timer.SignalName.Timeout);
 		}
-		*/
+		
 
 		ExecuteActionEffects();
 	}
@@ -419,6 +422,9 @@ public partial class BattleArena : Control
 	{
 		// Reset Variables
 		_selectedAction = null;
+		_canGuard = false;
+		_canReversal = false;
+		_canDodge = false;
 		_selectedTargets = [];
 
 		// Turn Decrement
@@ -473,7 +479,7 @@ public partial class BattleArena : Control
 		Action Middleware
 	*/
 
-	private void OnSkillUsed(UseableSkillResource.SkillCostType skillCostType, int amount)
+	private void OnSkillUsed(UseableSkillResource.SkillCostType skillCostType, int amount, bool canGuard, bool canReversal, bool canDodge)
 	{
 		if (!_currentActor.IgnoreSkillCosts)
 		{
@@ -487,9 +493,11 @@ public partial class BattleArena : Control
 				}
 			}
 		}
+
+		// Defensive Action Parameters Setup
 	}
 
-	private void OnFusionUsed(int partnerID, UseableSkillResource.SkillCostType skillCostType, int amount)
+	private void OnFusionUsed(int partnerID, UseableSkillResource.SkillCostType skillCostType, int amount, bool canGuard, bool canReversal, bool canDodge)
 	{
 		_partnerActor = BattleConsts.FindActorByFusionID(partnerID, _partyMembers);
 		if (!_currentActor.IgnoreSkillCosts)

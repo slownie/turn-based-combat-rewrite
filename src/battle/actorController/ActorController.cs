@@ -13,7 +13,7 @@ public partial class ActorController : Node2D
 	[Export] UseableSkillResource defaultEnemyAction;
 
 
-	[Signal] public delegate void EnemySkillUsedEventHandler(UseableSkillResource.SkillCostType skillCostType, int amount);
+	[Signal] public delegate void EnemySkillUsedEventHandler(UseableSkillResource.SkillCostType skillCostType, int amount, bool canGuard, bool canReversal, bool canDodge);
 
 	[Signal] public delegate void EnemySelectActionEventHandler(UseableActionResource selectedAction, Godot.Collections.Array<BattleActor> selectedTargets);
 	[Signal] public delegate void RandomSelectActionEventHandler(UseableActionResource selectedAction, Godot.Collections.Array<BattleActor> selectedTargets);
@@ -509,7 +509,12 @@ public partial class ActorController : Node2D
 			}
 		}
 
-		EmitSignal(SignalName.EnemySkillUsed, (int)selectedAction.GetSkillCostType(), selectedAction.GetSkillCostAmount());
+		EmitSignal(SignalName.EnemySkillUsed, 
+				(int)selectedAction.GetSkillCostType(),  
+				selectedAction.GetSkillCostAmount(), 
+				selectedAction.GetCanGuard(),
+				selectedAction.GetCanReversal(),
+				selectedAction.GetCanDodge());
 		EmitSignal(SignalName.EnemySelectAction, selectedAction.GetUseableActionResource(), _selectedTargets);
 	}
 

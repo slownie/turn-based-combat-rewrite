@@ -14,7 +14,16 @@ public partial class UseableSkillResource : BaseSkillResource
 	[Export] int skillCostAmount = 0;
 	[Export] UseableActionResource useableActionResource;
 
+	[ExportCategory("Defensive Actions")]
+    [Export] bool canGuard = false;
+    [Export] bool canReversal = false;
+    [Export] bool canDodge = false;
+
 	public UseableActionResource GetUseableActionResource() { return useableActionResource; }
 	public SkillCostType GetSkillCostType() { return skillCostType; }
 	public int GetSkillCostAmount() { return skillCostAmount; }
+
+	public bool GetCanGuard() { return canGuard; }
+	public bool GetCanReversal() { return canReversal; }
+	public bool GetCanDodge() { return canDodge; }
 }
