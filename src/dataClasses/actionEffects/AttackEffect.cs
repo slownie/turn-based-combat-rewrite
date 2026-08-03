@@ -31,6 +31,7 @@ public partial class AttackEffect : ActionEffectResource
 
     public override void ExecuteEffect(BattleActor user, BattleActor target, ActorController actorController)
     {
+        // Does the move hit?
         if (baseAccuracy + Mathf.RoundToInt(user.GetLuck() * user.GetAccuraccyModifier()) > GD.Randi() % 99)
         {
             int calculatedDamage = 0;
@@ -114,6 +115,17 @@ public partial class AttackEffect : ActionEffectResource
             }
 
             //GD.Print("AttackEffect - "+calculatedDamage);
+
+            // Defensive Action - Guard
+            if (target.Guard)
+            {
+                GD.Print("Base Damage: "+calculatedDamage);
+                int mpCost = (int)(target.GetMaxMP() * 0.25);
+                actorController.AddActorCurMP(target, -mpCost);
+
+                calculatedDamage = (int)(calculatedDamage * 0.5);
+                GD.Print("Guarded Damage: "+calculatedDamage);
+            }
 
             actorController.TakeDamage(user, target, -calculatedDamage, didCrit);
         } else {

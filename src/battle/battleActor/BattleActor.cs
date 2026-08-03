@@ -229,9 +229,21 @@ public partial class BattleActor : Node2D
 	*/
 	public bool SkillSuccessGuarantee {get; set;} = false; // Elevate
 
+	// Defensive Actions
+
 	/*
 	
 	*/
+
+	public bool Guard {get; set;} = false;
+	public bool Reversal {get; set;} = false;
+	public bool Dodge {get; set;} = false;
+	public void ResetDefensiveActions()
+	{
+		Guard = false;
+		Reversal = false;
+		Dodge = false;
+	}
 
 	#endregion
 	

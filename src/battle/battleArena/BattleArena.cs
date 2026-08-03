@@ -298,6 +298,10 @@ public partial class BattleArena : Control
 
 	private async void ExecuteActionEffects()
 	{
+		if (_currentDefensiveMode == DefensiveMode.Guard)
+		{
+			GD.Print("Guarded");
+		}
 		foreach(ActionEffectResource actionEffect in _selectedAction.GetActions())
 		{
 			// Do not run if currentActor is not alive
@@ -314,7 +318,12 @@ public partial class BattleArena : Control
 					} else {
 						foreach (BattleActor target in _selectedTargets)
 						{
+							if (_currentDefensiveMode == DefensiveMode.Guard)
+							{
+								target.Guard = true;
+							}
 							actionEffect.ExecuteEffect(_currentActor, target, _actorController);
+							target.ResetDefensiveActions();
 						}
 					}
 				}
@@ -327,8 +336,6 @@ public partial class BattleArena : Control
 		}
 		OnActionFinished();
 	}
-
-
 
 	#region Signal Functions
 	private void OnActorReady(BattleActor actor)
@@ -422,6 +429,7 @@ public partial class BattleArena : Control
 	{
 		// Reset Variables
 		_selectedAction = null;
+		_currentDefensiveMode = DefensiveMode.Hit;
 		_canGuard = false;
 		_canReversal = false;
 		_canDodge = false;
@@ -475,10 +483,7 @@ public partial class BattleArena : Control
 		_didEscape = true;
 	}
 
-	/*
-		Action Middleware
-	*/
-
+	#region Action Middleware
 	private void OnSkillUsed(UseableSkillResource.SkillCostType skillCostType, int amount, bool canGuard, bool canReversal, bool canDodge)
 	{
 		if (!_currentActor.IgnoreSkillCosts)
@@ -495,6 +500,9 @@ public partial class BattleArena : Control
 		}
 
 		// Defensive Action Parameters Setup
+		_canGuard = canGuard;
+		_canReversal = canReversal;
+		_canDodge = canDodge;
 	}
 
 	private void OnFusionUsed(int partnerID, UseableSkillResource.SkillCostType skillCostType, int amount, bool canGuard, bool canReversal, bool canDodge)
@@ -525,11 +533,18 @@ public partial class BattleArena : Control
 				}
 			}
 		}
+
+		// Defensive Action Parameters Setup
+		_canGuard = canGuard;
+		_canReversal = canReversal;
+		_canDodge = canDodge;
 	}
 
 	private void OnItemUsed(int itemIndex, int quantity)
 	{
 		_inventoryController.AddItemQuantity(_battleInventory, itemIndex, -quantity);
 	}
+	#endregion
+
 	#endregion
 }
