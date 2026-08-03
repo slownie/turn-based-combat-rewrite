@@ -314,10 +314,22 @@ public partial class BattleArena : Control
 					} else {
 						foreach (BattleActor target in _selectedTargets)
 						{
+							// Guarding
 							if (_currentDefensiveMode == DefensiveMode.Guard)
 							{
 								target.Guard = true;
 							}
+
+							// Cancel
+							if (_currentDefensiveMode == DefensiveMode.Knockback)
+							{
+								
+								break;
+							}
+
+
+
+
 							actionEffect.ExecuteEffect(_currentActor, target, _actorController);
 							target.ResetDefensiveActions();
 						}
@@ -372,13 +384,11 @@ public partial class BattleArena : Control
 		_selectedAction = selectedAction;
 		_selectedTargets = selectedTargets;
 
-		
 		if (!_currentActor.GetIsPlayer())
 		{
 			_defenseTimer.Start();
 			await ToSignal(_defenseTimer, Timer.SignalName.Timeout);
 		}
-		
 
 		ExecuteActionEffects();
 	}

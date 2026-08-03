@@ -475,7 +475,6 @@ public partial class ActorController : Node2D
 
 		Godot.Collections.Array<BattleActor> _selectedTargets = [];
 		
-
 		switch(selectedAction.GetUseableActionResource().GetCursorMode())
 		{
 			case BattleConsts.CursorMode.Single:
