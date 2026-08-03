@@ -18,6 +18,9 @@ public partial class AttackEffect : ActionEffectResource
     const int _chargeMultiplier = 3;
     const int _focusMultiplier = 3;
 
+    const double _guardModiifer = 0.5;
+    const double _guardCostPercentage = 0.25;
+
     [Export] int baseDamage = 10;
     [Export] int baseAccuracy = 100;
     [Export] int baseCrit = 21;
@@ -117,13 +120,13 @@ public partial class AttackEffect : ActionEffectResource
             //GD.Print("AttackEffect - "+calculatedDamage);
 
             // Defensive Action - Guard
-            if (target.Guard)
+            if (target.Guard && (int)(target.GetMaxMP() * _guardCostPercentage) <= target.GetCurMP())
             {
                 GD.Print("Base Damage: "+calculatedDamage);
-                int mpCost = (int)(target.GetMaxMP() * 0.25);
+                int mpCost = (int)(target.GetMaxMP() * _guardCostPercentage);
                 actorController.AddActorCurMP(target, -mpCost);
 
-                calculatedDamage = (int)(calculatedDamage * 0.5);
+                calculatedDamage = (int)(calculatedDamage * _guardModiifer);
                 GD.Print("Guarded Damage: "+calculatedDamage);
             }
 

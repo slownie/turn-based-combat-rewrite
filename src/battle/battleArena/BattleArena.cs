@@ -298,10 +298,6 @@ public partial class BattleArena : Control
 
 	private async void ExecuteActionEffects()
 	{
-		if (_currentDefensiveMode == DefensiveMode.Guard)
-		{
-			GD.Print("Guarded");
-		}
 		foreach(ActionEffectResource actionEffect in _selectedAction.GetActions())
 		{
 			// Do not run if currentActor is not alive
