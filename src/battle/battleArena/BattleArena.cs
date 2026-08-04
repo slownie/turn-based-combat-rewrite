@@ -320,7 +320,6 @@ public partial class BattleArena : Control
 
 		for (int i=0; i < actionCount; i++)
 		{
-			GD.Print(i);
 			ActionEffectResource actionEffect = _selectedAction.GetActions()[i];
 			// Do not run if currentActor is not alive
 			if (0 < _currentActor.GetCurHP() && !endEarly)
@@ -356,7 +355,8 @@ public partial class BattleArena : Control
 								_actorController.SetStun(target, _reversalStun);
 
 								endEarly = true;
-								break;
+								target.ResetDefensiveActions();
+								break; 
 							}
 
 							// Dodge
@@ -370,7 +370,6 @@ public partial class BattleArena : Control
 
 								// Advantage 
 								_actorController.AddReadiness(target, _dodgeAmount);
-									
 							}
 
 							actionEffect.ExecuteEffect(_currentActor, target, _actorController);
@@ -382,7 +381,7 @@ public partial class BattleArena : Control
 				_actionPauseTimer.Start();
 				await ToSignal(_actionPauseTimer, Timer.SignalName.Timeout);
 
-				if (!_currentActor.GetIsPlayer() && i < actionCount - 1)
+				if (!_currentActor.GetIsPlayer() && i < actionCount - 1 && !endEarly)
 				{
 					_defenseTimer.Start();
 					await ToSignal(_defenseTimer, Timer.SignalName.Timeout);
