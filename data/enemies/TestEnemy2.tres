@@ -18,7 +18,7 @@ metadata/_custom_type_script = "uid://cq1yfcauodijh"
 script = ExtResource("1_b3yoq")
 _maxHP = 100
 _maxMP = 20
-_strength = 20
+_strength = 5
 _agility = 6
 metadata/_custom_type_script = "uid://elamptvvyimh"
 

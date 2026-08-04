@@ -44,6 +44,8 @@ public partial class BattleArena : Control
 	UIBattleTextController _battleTextController;
 	UIPartyEntries _partyEntries;
 
+	ActionBox _actionBox;
+
 	InventoryController _inventoryController;
 	MusicPlayer _musicPlayer;
 	SFXPlayer _sfxPlayer;
@@ -142,6 +144,8 @@ public partial class BattleArena : Control
 		_turnBar = GetNode<UITurnBar>("UI/UITurnBar");
 
 		_battleTextController = GetNode<UIBattleTextController>("UI/UIBattleTextController");
+
+		_actionBox = GetNode<ActionBox>("UI/ActionBox");
 	}
 
     public override void _Process(double delta)
@@ -181,6 +185,12 @@ public partial class BattleArena : Control
 				_currentDefensiveMode = DefensiveMode.Knockback;
 				GD.Print("Knockback");
 			}
+		}
+
+		if (Input.IsAnythingPressed())
+		{
+			_defenseTimer.Stop();
+			_defenseTimer.EmitSignal(Timer.SignalName.Timeout);
 		}
 	}
 
@@ -353,8 +363,15 @@ public partial class BattleArena : Control
 						}
 					}
 				}
+
 				_actionPauseTimer.Start();
 				await ToSignal(_actionPauseTimer, Timer.SignalName.Timeout);
+
+				if (!_currentActor.GetIsPlayer())
+				{
+					_defenseTimer.Start();
+					await ToSignal(_defenseTimer, Timer.SignalName.Timeout);
+				}
 			} else {
 				// Stop action execution, the user is dead
 				break;	

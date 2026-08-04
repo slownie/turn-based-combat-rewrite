@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://bf2l733misg3e" path="res://src/battle/battleUI/uiPartyEntry/UIPartyEntry.tscn" id="9_iw6pb"]
 [ext_resource type="Script" uid="uid://comggnfxr07sj" path="res://src/battle/battleUI/UIBattleTextController/UIBattleTextController.cs" id="11_cjual"]
 [ext_resource type="PackedScene" uid="uid://8l3cnqjdjof2" path="res://src/battle/battleUI/UIBattleTextController/UIBattleText/UIBattleText.tscn" id="12_ayey8"]
+[ext_resource type="PackedScene" uid="uid://ydq3rm52cqin" path="res://src/battle/battleUI/ActionBox.tscn" id="17_iw6pb"]
 
 [node name="BattleArena" type="Control" unique_id=420812231]
 layout_mode = 3
@@ -100,17 +101,7 @@ offset_right = 41.0
 offset_bottom = 180.0
 text = "0"
 
-[node name="ActionBox" type="HBoxContainer" parent="UI" unique_id=840172989]
-offset_left = 135.0
-offset_top = 1.0
-offset_right = 274.0
-offset_bottom = 43.0
-
-[node name="ActionIcon" type="TextureRect" parent="UI/ActionBox" unique_id=1862706976]
-layout_mode = 2
-
-[node name="ActionName" type="Label" parent="UI/ActionBox" unique_id=1941843450]
-layout_mode = 2
+[node name="ActionBox" parent="UI" unique_id=952680222 instance=ExtResource("17_iw6pb")]
 
 [node name="ActionPauseTimer" type="Timer" parent="." unique_id=1689123400]
 wait_time = 0.5

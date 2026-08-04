@@ -621,6 +621,9 @@ public partial class BattleActor : Node2D
 		IsActive = false;
 		IsTargetable = false;
 
+		// Balance choice here, do we deplete MP?
+		AddCurMP(-GetMaxMP());
+
 		// Variable resets
 		Readiness = 0.0;
 		Tempo = 1.0;
