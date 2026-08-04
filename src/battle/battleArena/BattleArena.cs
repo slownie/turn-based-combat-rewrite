@@ -32,6 +32,7 @@ public partial class BattleArena : Control
 	bool _canDodge = false;
 
 	const double _reversalCostPercentage = 0.5;
+	const double _dodgeCostPercentage = 0.5;
 
 	Godot.Collections.Array<InventoryItem> _battleInventory = [];
 
@@ -326,12 +327,25 @@ public partial class BattleArena : Control
 							// Cancel
 							if (_currentDefensiveMode == DefensiveMode.Knockback && (int)(target.GetMaxMP() * _reversalCostPercentage) <= target.GetCurMP())
 							{
+								target.Reversal = true; 
+							
 								int mpCost = (int)(target.GetMaxMP() * _reversalCostPercentage);
 								_actorController.AddActorCurMP(target, -mpCost);
 
-								GD.Print("Cancelled!");
 								endEarly = true;
 								break;
+							}
+
+							// Dodge
+							if (_currentDefensiveMode == DefensiveMode.Backdash)
+							{
+								int mpCost = (int)(target.GetMaxMP() * _dodgeCostPercentage);
+
+								if (mpCost <= target.GetCurMP())
+								{
+									target.Dodge = true;
+									_actorController.AddActorCurMP(target, -mpCost);
+								}
 							}
 
 							actionEffect.ExecuteEffect(_currentActor, target, _actorController);

@@ -20,7 +20,6 @@ public partial class AttackEffect : ActionEffectResource
 
     const double _guardModiifer = 0.5;
     const double _guardCostPercentage = 0.25;
-    const double _dodgeCostPercentage = 0.5;
 
     [Export] int baseDamage = 10;
     [Export] int baseAccuracy = 100;
@@ -131,15 +130,11 @@ public partial class AttackEffect : ActionEffectResource
                 GD.Print("Guarded Damage: "+calculatedDamage);
             }
 
-            // Defensive Action - Dodge
-            if (target.Dodge && (int)(target.GetMaxMP() * _dodgeCostPercentage) <= target.GetCurMP())
+            // Defensive Action - Dodge, 
+            if (target.Dodge)
             {
-                GD.Print("Base Damage: "+calculatedDamage);
-                int mpCost = (int)(target.GetMaxMP() * _guardCostPercentage);
-                actorController.AddActorCurMP(target, -mpCost);
-
-                calculatedDamage = (int)(calculatedDamage * _guardModiifer);
-                GD.Print("Guarded Damage: "+calculatedDamage);
+                GD.Print("Dodged!");
+                calculatedDamage = 0;
             }
 
             actorController.TakeDamage(user, target, -calculatedDamage, didCrit);
