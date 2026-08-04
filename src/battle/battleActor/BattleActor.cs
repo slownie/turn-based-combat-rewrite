@@ -595,6 +595,9 @@ public partial class BattleActor : Node2D
 	public int GetCounterDamage() { return _counterDamage; }
 	public void ResetCounterDamage() { _counterDamage = 0; }
 
+	public void AddReadiness(double newReadiness) { Readiness += newReadiness; }
+	public void SetReadiness(double newReadiness) { Readiness = newReadiness; }
+
 	public void AddTempo(double newTempo) { Tempo += newTempo; }
 	public void SetTempo(double newTempo) { Tempo = newTempo; }
 

@@ -33,7 +33,10 @@ public partial class BattleArena : Control
 	bool _canDodge = false;
 
 	const double _reversalCostPercentage = 0.5;
+	const double _reversalStun = 6.0;
+
 	const double _dodgeCostPercentage = 0.75;
+	const double _dodgeAmount = 10.0;
 
 	Godot.Collections.Array<InventoryItem> _battleInventory = [];
 
@@ -317,6 +320,7 @@ public partial class BattleArena : Control
 
 		for (int i=0; i < actionCount; i++)
 		{
+			GD.Print(i);
 			ActionEffectResource actionEffect = _selectedAction.GetActions()[i];
 			// Do not run if currentActor is not alive
 			if (0 < _currentActor.GetCurHP() && !endEarly)
@@ -343,23 +347,30 @@ public partial class BattleArena : Control
 							{
 								target.Reversal = true; 
 							
+								// Cost
 								int mpCost = (int)(target.GetMaxMP() * _reversalCostPercentage);
 								_actorController.AddActorCurMP(target, -mpCost);
+
+								// Stun
+								_actorController.SetStun(_currentActor, _reversalStun);
+								_actorController.SetStun(target, _reversalStun);
 
 								endEarly = true;
 								break;
 							}
 
 							// Dodge
-							if (_currentDefensiveMode == DefensiveMode.Backdash)
+							if (_currentDefensiveMode == DefensiveMode.Backdash && (int)(target.GetMaxMP() * _dodgeCostPercentage) <= target.GetCurMP())
 							{
-								int mpCost = (int)(target.GetMaxMP() * _dodgeCostPercentage);
+								target.Dodge = true;
 
-								if (mpCost <= target.GetCurMP())
-								{
-									target.Dodge = true;
-									_actorController.AddActorCurMP(target, -mpCost);
-								}
+								// Cost
+								int mpCost = (int)(target.GetMaxMP() * _dodgeCostPercentage);
+								_actorController.AddActorCurMP(target, -mpCost);
+
+								// Advantage 
+								_actorController.AddReadiness(target, _dodgeAmount);
+									
 							}
 
 							actionEffect.ExecuteEffect(_currentActor, target, _actorController);
@@ -377,7 +388,7 @@ public partial class BattleArena : Control
 					await ToSignal(_defenseTimer, Timer.SignalName.Timeout);
 				}
 			} else {
-				// Stop action execution, the user is dead
+				// Stop action execution we ended early
 				break;	
 			}
 		}

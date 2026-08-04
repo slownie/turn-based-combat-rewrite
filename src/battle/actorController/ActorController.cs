@@ -297,6 +297,11 @@ public partial class ActorController : Node2D
 		_battleTriggerController.RunActorSideEffects(target, triggerType);
 	}
 
+	public void AddReadiness(BattleActor target, double newReadiness)
+	{
+		target.AddReadiness(newReadiness);
+	}
+
 	public void AddTempo(BattleActor target, double newTempo)
 	{
 		target.AddTempo(newTempo);
