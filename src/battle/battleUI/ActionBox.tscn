@@ -3,10 +3,8 @@
 [ext_resource type="Script" uid="uid://dy1yqb754vmrc" path="res://src/battle/battleUI/ActionBox.cs" id="1_lydjl"]
 
 [node name="ActionBox" type="HBoxContainer" unique_id=952680222]
-offset_left = 135.0
-offset_top = 1.0
-offset_right = 274.0
-offset_bottom = 43.0
+offset_right = 128.0
+offset_bottom = 23.0
 script = ExtResource("1_lydjl")
 
 [node name="ActionIcon" type="TextureRect" parent="." unique_id=1095551880]

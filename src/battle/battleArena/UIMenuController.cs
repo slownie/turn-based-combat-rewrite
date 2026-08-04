@@ -9,9 +9,9 @@ public partial class UIMenuController : Control
 	[Export] PackedScene targetMenuScene;
 
 	[Signal] public delegate void ActionTargetConfirmedEventHandler(UseableActionResource selectedAction, Godot.Collections.Array<BattleActor> selectedTargets);
-	[Signal] public delegate void SkillUsedEventHandler(UseableSkillResource.SkillCostType skillCostType, int amount, bool canGuard, bool canReversal, bool canDodge);
-	[Signal] public delegate void FusionSkillUsedEventHandler(int partnerID, UseableSkillResource.SkillCostType skillCostType, int amount, bool canGuard, bool canReversal, bool canDodge);
-	[Signal] public delegate void ItemUsedEventHandler(int itemIndex, int quantity);
+	[Signal] public delegate void SkillUsedEventHandler(UseableSkillResource selectedSkill);
+	[Signal] public delegate void FusionSkillUsedEventHandler(FusionSkillResource selectedSkill);
+	[Signal] public delegate void ItemUsedEventHandler(UseableItemResource selectedItem, int itemIndex, int quantity);
 
 	ActorController _actorController;
 	Godot.Collections.Array<BattleActor> _battleActors = [];
@@ -177,36 +177,22 @@ public partial class UIMenuController : Control
 	{
 		if (_selectedSkill != null)
 		{
-			EmitSignal(SignalName.SkillUsed, 
-				(int)_selectedSkill.GetSkillCostType(), 
-				_selectedSkill.GetSkillCostAmount(),
-				_selectedSkill.GetCanGuard(),
-				_selectedSkill.GetCanReversal(),
-				_selectedSkill.GetCanDodge()
-			);
+			EmitSignal(SignalName.SkillUsed, _selectedSkill);
 			EmitSignal(SignalName.ActionTargetConfirmed, _selectedSkill.GetUseableActionResource(), selectedActors);
 		}
 
 		if (_selectedFusionSkill != null)
 		{
-			EmitSignal(SignalName.FusionSkillUsed, 
-				_selectedFusionSkill.GetFusionID(), 
-				(int)_selectedFusionSkill.GetSkillCostType(), 
-				_selectedFusionSkill.GetSkillCostAmount(),
-				_selectedFusionSkill.GetCanGuard(),
-				_selectedFusionSkill.GetCanReversal(),
-				_selectedFusionSkill.GetCanDodge());
+			EmitSignal(SignalName.FusionSkillUsed, _selectedFusionSkill);
 			EmitSignal(SignalName.ActionTargetConfirmed, _selectedFusionSkill.GetUseableActionResource(), selectedActors);
 		}
 
 		if (_selectedItemIndex != -1)
 		{
 			// You could include the item quantity here but I can't think of a situation where you would want that
-			EmitSignal(SignalName.ItemUsed, _selectedItemIndex, 1);
+			EmitSignal(SignalName.ItemUsed, _selectedItem, _selectedItemIndex, 1);
 			EmitSignal(SignalName.ActionTargetConfirmed, _selectedItem.GetUseableActionResource(), selectedActors);
 		}
-
-
 
 		Cleanup();
 	}

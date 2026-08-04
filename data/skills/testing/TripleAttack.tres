@@ -35,4 +35,5 @@ useableActionResource = SubResource("Resource_24mbn")
 canGuard = true
 canReversal = true
 canDodge = true
+skillName = "Triple Attack"
 metadata/_custom_type_script = "uid://dicj1dhgyboo"

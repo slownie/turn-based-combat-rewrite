@@ -476,6 +476,9 @@ public partial class BattleArena : Control
 		_canDodge = false;
 		_selectedTargets = [];
 
+		// UI Reset
+		_actionBox.Cleanup();
+
 		// Turn Decrement
 		if (!_didEscape) {
 			_battleTriggerController.RunActorSideEffects(_currentActor, BattleConsts.TriggerType.OnUserTurnEnd);
@@ -525,65 +528,74 @@ public partial class BattleArena : Control
 	}
 
 	#region Action Middleware
-	private void OnSkillUsed(UseableSkillResource.SkillCostType skillCostType, int amount, bool canGuard, bool canReversal, bool canDodge)
+	private void OnSkillUsed(UseableSkillResource selectedSkill)
 	{
 		if (!_currentActor.IgnoreSkillCosts)
 		{
-			if (amount != 0)
+			if (selectedSkill.GetSkillCostAmount() != 0)
 			{
-				if (skillCostType == UseableSkillResource.SkillCostType.HP)
+				if (selectedSkill.GetSkillCostType() == UseableSkillResource.SkillCostType.HP)
 				{
-					_actorController.AddActorCurHP(_currentActor, -amount);
+					_actorController.AddActorCurHP(_currentActor, -selectedSkill.GetSkillCostAmount());
 				} else {
-					_actorController.AddActorCurMP(_currentActor, -amount);
+					_actorController.AddActorCurMP(_currentActor, -selectedSkill.GetSkillCostAmount());
 				}
 			}
 		}
 
 		// Defensive Action Parameters Setup
-		_canGuard = canGuard;
-		_canReversal = canReversal;
-		_canDodge = canDodge;
+		_canGuard = selectedSkill.GetCanGuard();
+		_canReversal = selectedSkill.GetCanReversal();
+		_canDodge = selectedSkill.GetCanDodge();
+
+		// UI
+		_actionBox.Setup(selectedSkill.GetIcon(), selectedSkill.GetSkillName());
 	}
 
-	private void OnFusionUsed(int partnerID, UseableSkillResource.SkillCostType skillCostType, int amount, bool canGuard, bool canReversal, bool canDodge)
+	private void OnFusionUsed(FusionSkillResource selectedSkill)
 	{
-		_partnerActor = BattleConsts.FindActorByFusionID(partnerID, _partyMembers);
+		_partnerActor = BattleConsts.FindActorByFusionID(selectedSkill.GetFusionID(), _partyMembers);
 		if (!_currentActor.IgnoreSkillCosts)
 		{
-			if (amount != 0)
+			if (selectedSkill.GetSkillCostAmount() != 0)
 			{
-				if (skillCostType == UseableSkillResource.SkillCostType.HP)
+				if (selectedSkill.GetSkillCostType() == UseableSkillResource.SkillCostType.HP)
 				{
-					_actorController.AddActorCurHP(_currentActor, -amount);
+					_actorController.AddActorCurHP(_currentActor, -selectedSkill.GetSkillCostAmount());
 				} else {
-					_actorController.AddActorCurMP(_currentActor, -amount);
+					_actorController.AddActorCurMP(_currentActor, -selectedSkill.GetSkillCostAmount());
 				}
 			}
 		}
 
 		if (!_partnerActor.IgnoreSkillCosts)
 		{
-			if (amount != 0)
+			if (selectedSkill.GetSkillCostAmount() != 0)
 			{
-				if (skillCostType == UseableSkillResource.SkillCostType.HP)
+				if (selectedSkill.GetSkillCostType() == UseableSkillResource.SkillCostType.HP)
 				{
-					_actorController.AddActorCurHP(_partnerActor, -amount);
+					_actorController.AddActorCurHP(_currentActor, -selectedSkill.GetSkillCostAmount());
 				} else {
-					_actorController.AddActorCurMP(_partnerActor, -amount);
+					_actorController.AddActorCurMP(_currentActor, -selectedSkill.GetSkillCostAmount());
 				}
 			}
 		}
 
 		// Defensive Action Parameters Setup
-		_canGuard = canGuard;
-		_canReversal = canReversal;
-		_canDodge = canDodge;
+		_canGuard = selectedSkill.GetCanGuard();
+		_canReversal = selectedSkill.GetCanReversal();
+		_canDodge = selectedSkill.GetCanDodge();
+
+		// UI
+		_actionBox.Setup(selectedSkill.GetIcon(), selectedSkill.GetSkillName());
 	}
 
-	private void OnItemUsed(int itemIndex, int quantity)
+	private void OnItemUsed(UseableItemResource selectedItem, int itemIndex, int quantity)
 	{
 		_inventoryController.AddItemQuantity(_battleInventory, itemIndex, -quantity);
+
+		// UI
+		_actionBox.Setup(selectedItem.GetIcon(), selectedItem.GetItemName());
 	}
 	#endregion
 
