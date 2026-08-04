@@ -312,8 +312,11 @@ public partial class BattleArena : Control
 	private async void ExecuteActionEffects()
 	{
 		bool endEarly = false;
-		foreach(ActionEffectResource actionEffect in _selectedAction.GetActions())
+		int actionCount = _selectedAction.GetActions().Count;
+
+		for (int i=0; i < actionCount; i++)
 		{
+			ActionEffectResource actionEffect = _selectedAction.GetActions()[i];
 			// Do not run if currentActor is not alive
 			if (0 < _currentActor.GetCurHP() && !endEarly)
 			{
@@ -367,7 +370,7 @@ public partial class BattleArena : Control
 				_actionPauseTimer.Start();
 				await ToSignal(_actionPauseTimer, Timer.SignalName.Timeout);
 
-				if (!_currentActor.GetIsPlayer())
+				if (!_currentActor.GetIsPlayer() && i < actionCount - 1)
 				{
 					_defenseTimer.Start();
 					await ToSignal(_defenseTimer, Timer.SignalName.Timeout);
