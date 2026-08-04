@@ -11,8 +11,9 @@ public partial class BattleArena : Control
 
 	[Signal] public delegate void BattleFinishedEventHandler(BattleController.BattleConclusion battleConclusion);
 
-	enum DefensiveMode { Hit, Guard, Knockback, Backdash }
-	DefensiveMode _currentDefensiveMode = DefensiveMode.Hit;
+	enum DefensiveMode { Default, Hit, Guard, Knockback, Backdash }
+	DefensiveMode _defaultDefensiveMode = DefensiveMode.Default;
+	DefensiveMode _currentDefensiveMode = DefensiveMode.Default;
 
 	Godot.Collections.Array<BattleActor> _actors = [];
 	Godot.Collections.Array<BattleActor> _partyMembers = [];
@@ -32,7 +33,7 @@ public partial class BattleArena : Control
 	bool _canDodge = false;
 
 	const double _reversalCostPercentage = 0.5;
-	const double _dodgeCostPercentage = 0.5;
+	const double _dodgeCostPercentage = 0.75;
 
 	Godot.Collections.Array<InventoryItem> _battleInventory = [];
 
@@ -162,7 +163,7 @@ public partial class BattleArena : Control
 		// Defensive Actions
 		if (0 < _defenseTimer.TimeLeft)
 		{
-			if (@event.IsActionPressed("AButton"))
+			if (@event.IsActionPressed("AButton") && _canGuard)
 			{
 				_currentDefensiveMode = DefensiveMode.Guard;
 				GD.Print("Guard");
@@ -174,20 +175,20 @@ public partial class BattleArena : Control
 				GD.Print("Hit");
 			}
 
-			if (@event.IsActionPressed("YButton"))
+			if (@event.IsActionPressed("YButton") && _canDodge)
 			{
 				_currentDefensiveMode = DefensiveMode.Backdash;
 				GD.Print("Backdash");
 			}
 
-			if (@event.IsActionPressed("XButton"))
+			if (@event.IsActionPressed("XButton") && _canReversal)
 			{
 				_currentDefensiveMode = DefensiveMode.Knockback;
 				GD.Print("Knockback");
 			}
 		}
 
-		if (Input.IsAnythingPressed())
+		if (Input.IsAnythingPressed() && _currentDefensiveMode != _defaultDefensiveMode)
 		{
 			_defenseTimer.Stop();
 			_defenseTimer.EmitSignal(Timer.SignalName.Timeout);
@@ -473,7 +474,7 @@ public partial class BattleArena : Control
 	{
 		// Reset Variables
 		_selectedAction = null;
-		_currentDefensiveMode = DefensiveMode.Hit;
+		_currentDefensiveMode = DefensiveMode.Default;
 		_canGuard = false;
 		_canReversal = false;
 		_canDodge = false;

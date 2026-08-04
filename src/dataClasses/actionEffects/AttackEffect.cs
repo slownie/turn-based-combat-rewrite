@@ -130,14 +130,13 @@ public partial class AttackEffect : ActionEffectResource
                 GD.Print("Guarded Damage: "+calculatedDamage);
             }
 
-            // Defensive Action - Dodge, 
+            // Defensive Action - Dodge
             if (target.Dodge)
             {
                 GD.Print("Dodged!");
-                calculatedDamage = 0;
+            } else {
+                actorController.TakeDamage(user, target, -calculatedDamage, didCrit);
             }
-
-            actorController.TakeDamage(user, target, -calculatedDamage, didCrit);
         } else {
             // Miss
             actorController.ActionMissed(target);
