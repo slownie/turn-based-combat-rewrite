@@ -13,7 +13,7 @@ public partial class UIListMenu : VBoxContainer
 	[Export] protected PackedScene entryScene;
 
 	// Track all battler list entries in the following array
-	protected Godot.Collections.Array<TextureRect> entries = [];
+	protected Godot.Collections.Array<UIListMenuEntry> entries = [];
 
 	protected int index = 0;
 	public virtual int Index {
@@ -45,16 +45,13 @@ public partial class UIListMenu : VBoxContainer
     }
 
 
-	protected TextureRect CreateEntry()
+	protected UIListMenuEntry CreateEntry()
 	{
-		TextureRect newEntry = entryScene.Instantiate() as TextureRect;
+		UIListMenuEntry newEntry = entryScene.Instantiate() as UIListMenuEntry;
 		AddChild(newEntry);
 
 		entries.Add(newEntry);
 
 		return newEntry;
 	}
-
-	public virtual void OnEntryPressed(TextureRect entry) {}
-	public virtual void OnEntryFocused(TextureRect entry) {}
 }

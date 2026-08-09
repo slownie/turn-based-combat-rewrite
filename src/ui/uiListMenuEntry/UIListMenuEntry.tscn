@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://yrw70ogcdjfq"]
+
+[ext_resource type="Script" uid="uid://cjgxilegpef2w" path="res://src/ui/uiListMenuEntry/UIListMenuEntry.cs" id="1_2xlcr"]
+
+[node name="UIListMenuEntry" type="Control" unique_id=667476763]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_2xlcr")
+
+[node name="Background" type="TextureRect" parent="." unique_id=604137925]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1658855083]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Icon" type="TextureRect" parent="HBoxContainer" unique_id=769857284]
+layout_mode = 2
+
+[node name="Text" type="Label" parent="HBoxContainer" unique_id=838702370]
+layout_mode = 2
+text = "Entry Label Text"
